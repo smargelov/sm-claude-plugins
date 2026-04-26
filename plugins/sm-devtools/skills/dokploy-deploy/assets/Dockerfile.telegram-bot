@@ -1,0 +1,27 @@
+# Multi-stage Dockerfile for Telegram bots (Grammy, node-telegram-bot-api)
+# For bots that need ffmpeg (video/audio processing), use this template
+
+FROM node:20-alpine AS builder
+
+WORKDIR /app
+
+COPY package*.json ./
+RUN npm ci
+COPY . .
+RUN npm run build
+
+# Production stage with ffmpeg
+FROM node:20-alpine
+
+# Install ffmpeg if needed for media processing
+RUN apk add --no-cache ffmpeg
+
+WORKDIR /app
+
+ENV NODE_ENV=production
+
+COPY --from=builder /app/dist ./dist
+COPY --from=builder /app/node_modules ./node_modules
+COPY --from=builder /app/package*.json ./
+
+CMD ["node", "dist/main.js"]

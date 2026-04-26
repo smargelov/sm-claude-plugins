@@ -1,0 +1,13 @@
+{
+  "name": "sm-devtools",
+  "version": "0.1.0",
+  "description": "Personal developer tools: Dokploy deployment scaffolding, ralphex configuration, and Raycast extension authoring",
+  "author": {
+    "name": "Sergei Margelov"
+  },
+  "homepage": "https://github.com/smargelov/sm-claude-plugins/tree/main/plugins/sm-devtools",
+  "repository": "https://github.com/smargelov/sm-claude-plugins",
+  "license": "MIT",
+  "keywords": ["dokploy", "digitalocean", "deployment", "docker", "ralphex", "raycast", "agentic-coding", "ci-cd"],
+  "skills": ["./skills"]
+}

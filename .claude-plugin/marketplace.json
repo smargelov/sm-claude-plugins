@@ -1,0 +1,40 @@
+{
+  "name": "sm-claude-plugins",
+  "owner": {
+    "name": "Sergei Margelov"
+  },
+  "metadata": {
+    "description": "Sergei Margelov's personal Claude Code plugin marketplace — productivity and developer tools",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "sm-product",
+      "source": "./plugins/sm-product",
+      "description": "Product thinking toolkit: idea brainstorming with Obsidian integration and structured PRD authoring",
+      "version": "0.1.0",
+      "author": {
+        "name": "Sergei Margelov"
+      },
+      "homepage": "https://github.com/smargelov/sm-claude-plugins/tree/main/plugins/sm-product",
+      "repository": "https://github.com/smargelov/sm-claude-plugins",
+      "license": "MIT",
+      "category": "productivity",
+      "keywords": ["product-management", "prd", "brainstorming", "obsidian", "jtbd", "impact-mapping", "user-stories"]
+    },
+    {
+      "name": "sm-devtools",
+      "source": "./plugins/sm-devtools",
+      "description": "Personal developer tools: Dokploy deployment scaffolding, ralphex configuration, and Raycast extension authoring",
+      "version": "0.1.0",
+      "author": {
+        "name": "Sergei Margelov"
+      },
+      "homepage": "https://github.com/smargelov/sm-claude-plugins/tree/main/plugins/sm-devtools",
+      "repository": "https://github.com/smargelov/sm-claude-plugins",
+      "license": "MIT",
+      "category": "development",
+      "keywords": ["dokploy", "digitalocean", "deployment", "docker", "ralphex", "raycast", "agentic-coding", "ci-cd"]
+    }
+  ]
+}

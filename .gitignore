@@ -1,0 +1,24 @@
+# macOS
+.DS_Store
+
+# Editor / IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Logs
+*.log
+
+# Node — local node_modules nested inside plugin scripts (e.g. MCP server bundles)
+node_modules/
+
+# Local secrets / overrides — never commit
+.env
+.env.local
+*.local.json
+
+# Build artifacts (none expected at repo root, but defensive)
+dist/
+build/
+.output/

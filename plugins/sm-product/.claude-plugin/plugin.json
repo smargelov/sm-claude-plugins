@@ -1,0 +1,22 @@
+{
+  "name": "sm-product",
+  "version": "0.1.0",
+  "description": "Product thinking toolkit: idea brainstorming with Obsidian integration and structured PRD authoring",
+  "author": {
+    "name": "Sergei Margelov"
+  },
+  "homepage": "https://github.com/smargelov/sm-claude-plugins/tree/main/plugins/sm-product",
+  "repository": "https://github.com/smargelov/sm-claude-plugins",
+  "license": "MIT",
+  "keywords": ["product-management", "prd", "brainstorming", "obsidian", "jtbd", "impact-mapping", "user-stories"],
+  "skills": ["./skills"],
+  "userConfig": {
+    "obsidian_vault_path": {
+      "type": "directory",
+      "title": "Obsidian vault path",
+      "description": "Absolute path to your Obsidian vault. Used by the idea-lab skill to save project canvases, research notes, and action items under {vault}/Projects/. Leave blank to use the default.",
+      "default": "~/Documents/personal",
+      "required": false
+    }
+  }
+}
