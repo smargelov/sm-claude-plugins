@@ -24,6 +24,27 @@ After install, the bundled skills auto-activate based on their YAML `description
 | [`sm-product`](./plugins/sm-product) | `idea-lab`, `product-manager` | Product thinking — from raw idea to validated PRD. Saves artifacts to Obsidian. |
 | [`sm-devtools`](./plugins/sm-devtools) | `dokploy-deploy`, `ralphex-setup`, `raycast-extensions` | Personal developer tools — Dokploy deploy scaffolding, ralphex config, Raycast extension authoring. |
 
+## Use these skills in Claude Desktop or Cowork
+
+Claude Desktop (chat) and Claude Cowork do not consume `marketplace.json` — they expect ZIP uploads through their UIs. Each tagged release of this repo automatically publishes pre-built ZIPs you can download and upload.
+
+**Where to get the ZIPs:**
+
+- Browse [GitHub Releases](https://github.com/smargelov/sm-claude-plugins/releases). Each release attaches:
+  - `dist/plugins/<plugin-name>.zip` — the whole plugin (multiple skills + manifest + userConfig).
+  - `dist/skills/<skill-name>.zip` — a single skill, no plugin wrapper.
+  - `SHA256SUMS.txt` — verify integrity before uploading.
+
+**Where to upload:**
+
+| Target | Upload | Use |
+|---|---|---|
+| **Claude Desktop, chat mode** | Settings → Capabilities → Skills → Upload skill | individual `<skill-name>.zip` files |
+| **Claude Cowork, Skills tab** | Cowork → Customize → Skills → `+` → Create skill → Upload | individual `<skill-name>.zip` files |
+| **Claude Cowork, Browse plugins** | Cowork → Customize → Browse plugins → Upload custom plugin | whole `<plugin-name>.zip` (Pro/Max plans). For organization-wide rollout via private GitHub sync, you need a Team or Enterprise plan with a private mirror of this repo. |
+
+When this repo is updated, re-download the new ZIPs from the latest release and re-upload — Anthropic does not auto-sync ZIP uploads.
+
 ## Local development
 
 To iterate on the marketplace itself without going through GitHub:
@@ -67,9 +88,18 @@ sm-claude-plugins/
 └── README.md
 ```
 
-## Versioning
+## Versioning and releases
 
 All plugins use semantic versioning (`MAJOR.MINOR.PATCH`). Breaking changes bump MAJOR, new skills/features bump MINOR, fixes bump PATCH. See each plugin's `CHANGELOG.md` for history.
+
+Releases are cut by pushing a `v*` tag — for example:
+
+```bash
+git tag -a v0.1.0 -m "Release v0.1.0"
+git push origin v0.1.0
+```
+
+The [build-skill-bundles workflow](./.github/workflows/build-skill-bundles.yml) then validates manifests, builds per-plugin and per-skill ZIPs, and attaches them to a GitHub Release. To test the build without cutting a release, trigger the workflow manually (Actions tab → Build skill bundles → Run workflow) — bundles upload as 30-day workflow artifacts.
 
 ## License
 

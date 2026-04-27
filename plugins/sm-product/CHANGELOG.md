@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Repo-level GitHub Actions workflow `.github/workflows/build-skill-bundles.yml` that builds per-plugin and per-skill ZIPs on every `v*` tag, publishes them as GitHub Release assets, and uploads them as 30-day workflow artifacts on manual runs. Affects packaging of this plugin's skills (`idea-lab`, `product-manager`).
+
 ## [0.1.0] - 2026-04-27
 
 ### Added

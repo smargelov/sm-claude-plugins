@@ -1,8 +1,16 @@
 # Installation
 
-This guide covers how to install plugins from the `sm-claude-plugins` marketplace.
+This guide covers how to install plugins from the `sm-claude-plugins` marketplace into all supported Claude surfaces.
 
-## Prerequisites
+Three paths are covered separately because each surface has its own install mechanism:
+
+1. [Claude Code (CLI)](#claude-code-cli) — install from the marketplace directly.
+2. [Claude Desktop, chat mode](#claude-desktop-chat-mode) — upload individual skill ZIPs.
+3. [Claude Cowork](#claude-cowork) — upload either skill ZIPs or whole plugin ZIPs.
+
+## Claude Code (CLI)
+
+### Prerequisites
 
 - [Claude Code](https://docs.claude.com/en/docs/claude-code/overview) installed (`npm install -g @anthropic-ai/claude-code`).
 - A GitHub account if you want auto-updates (optional for public marketplaces, see below).
@@ -60,6 +68,65 @@ If you skip the prompt, the default path is used. To change it later, run `/plug
 ### `sm-devtools`
 
 No `userConfig` in v0.1.0 — all skills work out of the box. The `dokploy-deploy` skill targets a specific personal Dokploy server (see the skill's `SKILL.md` for the configuration table). If you want to point it at a different Dokploy instance, fork this repo and adjust the SKILL.md, or wait for a future version that exposes Dokploy host through `userConfig`.
+
+## Claude Desktop (chat mode)
+
+Claude Desktop's chat mode does not consume `marketplace.json`. Skills are uploaded as ZIPs and stored in your Anthropic account, scoped to your individual user.
+
+### Get the ZIPs
+
+Download `dist/skills/<skill-name>.zip` files from the [latest GitHub Release](https://github.com/smargelov/sm-claude-plugins/releases/latest). Each release ships one ZIP per skill.
+
+Verify integrity (optional but recommended):
+
+```bash
+# Download SHA256SUMS.txt from the same release, then:
+sha256sum -c SHA256SUMS.txt
+```
+
+### Upload
+
+1. Open Claude Desktop.
+2. Settings → Capabilities → Skills → Upload skill.
+3. Pick `<skill-name>.zip`. The skill appears in your skills list and can be toggled on or off.
+
+Repeat for each skill you want.
+
+### Updating
+
+Desktop does not auto-sync ZIP uploads. When this repo cuts a new release, re-download the relevant ZIPs and re-upload. Re-uploading a skill with the same `name` overwrites the previous version.
+
+### Note about overlap with Claude Code
+
+Claude Desktop chat mode and Claude Code do not currently share skills via the same filesystem path — even though Claude Code reads `~/.claude/skills/` from disk, Desktop chat-mode skills live in Anthropic's cloud. Uploading the same skill to both surfaces is redundant on disk but expected: the skill content lives in two separate stores.
+
+## Claude Cowork
+
+Cowork is available on Pro, Max, Team, and Enterprise plans. The flow differs slightly depending on whether you upload skills individually or as part of a whole-plugin bundle.
+
+### Option A — individual skills
+
+Best when you only want a subset of a plugin's skills.
+
+1. Download `dist/skills/<skill-name>.zip` from the [latest GitHub Release](https://github.com/smargelov/sm-claude-plugins/releases/latest).
+2. Open Claude Desktop → Cowork tab.
+3. Customize (left sidebar) → Skills → `+` → Create skill → Upload.
+4. Pick the ZIP. The skill appears in your Cowork skills list.
+
+### Option B — whole plugin
+
+Best when you want the full bundle (all skills, plus the plugin's `userConfig` for things like the Obsidian vault path on `sm-product`).
+
+1. Download `dist/plugins/<plugin-name>.zip` from the [latest release](https://github.com/smargelov/sm-claude-plugins/releases/latest).
+2. Open Claude Desktop → Cowork tab.
+3. Customize → Browse plugins → Upload custom plugin.
+4. Pick the ZIP. Cowork stores the plugin locally on your machine and registers all its skills.
+
+On Team/Enterprise plans, an organization owner can also connect a *private* mirror of this repo for automatic GitHub sync — see [Manage Cowork plugins for your organization](https://support.claude.com/en/articles/13837433-manage-claude-cowork-plugins-for-your-organization). Public repos are not supported as organization marketplace sources, so on Pro/Max the manual upload path above is the only option.
+
+### Updating Cowork uploads
+
+Same story as Desktop chat: no auto-sync. Re-download from the latest GitHub Release and re-upload to refresh.
 
 ## Updates
 

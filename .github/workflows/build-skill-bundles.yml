@@ -1,0 +1,57 @@
+# Build skill and plugin ZIP bundles for use outside Claude Code.
+#
+# Why this exists:
+#   Claude Code installs plugins from this repo directly via /plugin marketplace add.
+#   Claude Desktop (chat) and Claude Cowork do NOT consume marketplace.json — they expect
+#   ZIP uploads through their UIs. This workflow produces those ZIPs so you can upload the
+#   exact same skill content into Desktop/Cowork without maintaining a parallel source tree.
+#
+# Triggers:
+#   - Tag push matching v*           → build, create GitHub Release, attach ZIPs as assets.
+#   - Manual workflow_dispatch       → build only, upload as workflow artifacts (30-day retention).
+#
+# Implementation note:
+#   The actual build is done by scripts/build-skill-bundles.sh — the same script you can run
+#   locally. This keeps "what CI builds" and "what you build on your laptop" in sync.
+
+name: Build skill bundles
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write  # required by softprops/action-gh-release to create/update releases
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build bundles
+        # Delegates to the same shell script you run locally. The script writes ZIPs
+        # into ./dist/{plugins,skills}/ and a SHA256SUMS.txt at ./dist/.
+        run: bash scripts/build-skill-bundles.sh
+
+      - name: Upload bundles as workflow artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: skill-bundles
+          path: dist/
+          retention-days: 30
+          if-no-files-found: error
+
+      - name: Create GitHub Release and attach bundles
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/plugins/*.zip
+            dist/skills/*.zip
+            dist/SHA256SUMS.txt
+          generate_release_notes: true
+          fail_on_unmatched_files: true
