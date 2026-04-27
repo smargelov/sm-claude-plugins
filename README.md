@@ -11,6 +11,7 @@ Personal Claude Code plugin marketplace by [Sergei Margelov](https://github.com/
 # 2. Install plugins
 /plugin install sm-product@sm-claude-plugins
 /plugin install sm-devtools@sm-claude-plugins
+/plugin install sm-frontend@sm-claude-plugins
 
 # 3. Restart Claude Code so plugin manifests load
 ```
@@ -23,6 +24,7 @@ After install, the bundled skills auto-activate based on their YAML `description
 |---|---|---|
 | [`sm-product`](./plugins/sm-product) | `idea-lab`, `product-manager` | Product thinking — from raw idea to validated PRD. Saves artifacts to Obsidian. |
 | [`sm-devtools`](./plugins/sm-devtools) | `dokploy-deploy`, `ralphex-setup`, `raycast-extensions` | Personal developer tools — Dokploy deploy scaffolding, ralphex config, Raycast extension authoring. |
+| [`sm-frontend`](./plugins/sm-frontend) | `organize-vue-script` | Frontend toolkit for Vue/Nuxt + Vite — code organization and refactoring helpers (no React, no Tailwind). |
 
 ## Use these skills in Claude Desktop or Cowork
 
@@ -77,9 +79,14 @@ sm-claude-plugins/
 │   │   ├── skills/{idea-lab,product-manager}/
 │   │   ├── README.md
 │   │   └── CHANGELOG.md
-│   └── sm-devtools/
+│   ├── sm-devtools/
+│   │   ├── .claude-plugin/plugin.json
+│   │   ├── skills/{dokploy-deploy,ralphex-setup,raycast-extensions}/
+│   │   ├── README.md
+│   │   └── CHANGELOG.md
+│   └── sm-frontend/
 │       ├── .claude-plugin/plugin.json
-│       ├── skills/{dokploy-deploy,ralphex-setup,raycast-extensions}/
+│       ├── skills/organize-vue-script/
 │       ├── README.md
 │       └── CHANGELOG.md
 ├── docs/

@@ -35,6 +35,20 @@
       "license": "MIT",
       "category": "development",
       "keywords": ["dokploy", "digitalocean", "deployment", "docker", "ralphex", "raycast", "agentic-coding", "ci-cd"]
+    },
+    {
+      "name": "sm-frontend",
+      "source": "./plugins/sm-frontend",
+      "description": "Frontend toolkit for Vue/Nuxt + Vite projects: code organization, refactoring, and tooling helpers",
+      "version": "0.1.0",
+      "author": {
+        "name": "Sergei Margelov"
+      },
+      "homepage": "https://github.com/smargelov/sm-claude-plugins/tree/main/plugins/sm-frontend",
+      "repository": "https://github.com/smargelov/sm-claude-plugins",
+      "license": "MIT",
+      "category": "development",
+      "keywords": ["vue", "nuxt", "vite", "typescript", "composition-api", "pinia", "refactoring", "code-organization"]
     }
   ]
 }
