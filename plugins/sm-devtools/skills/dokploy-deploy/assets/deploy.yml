@@ -23,6 +23,11 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      # Required driver for docker/build-push-action when using GHA cache
+      # (cache-from/cache-to: type=gha). Harmless when cache lines are absent.
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
       - name: Login to GHCR
         uses: docker/login-action@v3
         with:
@@ -46,7 +51,17 @@ jobs:
           push: true
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
+          # Optional: speed up subsequent builds via GHA cache.
+          # Requires the docker-container driver above (setup-buildx-action).
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
 
       - name: Deploy to Dokploy
+        env:
+          DOKPLOY_WEBHOOK_URL: ${{ secrets.DOKPLOY_WEBHOOK_URL }}
         run: |
-          curl -X POST "${{ secrets.DOKPLOY_WEBHOOK_URL }}"
+          if [ -z "$DOKPLOY_WEBHOOK_URL" ]; then
+            echo "DOKPLOY_WEBHOOK_URL secret is not set" >&2
+            exit 1
+          fi
+          curl -fsSL -X POST --max-time 30 --retry 3 --retry-delay 5 "$DOKPLOY_WEBHOOK_URL"

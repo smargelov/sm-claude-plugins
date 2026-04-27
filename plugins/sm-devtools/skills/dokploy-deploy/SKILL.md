@@ -98,6 +98,18 @@ mongodb://user:pass@host:27017/dbname?authSource=admin
 ### Container Port in Domains
 When adding a domain in Dokploy, the Container Port field must match the port the app listens on.
 
+### GHA Cache Requires Buildx Container Driver
+`docker/build-push-action@v5` with `cache-from: type=gha` / `cache-to: type=gha` fails on the default `docker` driver:
+
+```
+ERROR: failed to build: Cache export is not supported for the docker driver.
+```
+
+The fix is a `docker/setup-buildx-action@v3` step before `Build and push` — it switches buildx to the `docker-container` driver, which supports GHA cache export. The `assets/deploy.yml` template already includes this step; never remove it when reusing the template, even if you decide not to enable cache lines (it is harmless without them and required as soon as caching is added back).
+
+### Webhook Curl Hardening
+The `Deploy to Dokploy` step must fail loudly if the webhook errors. Use `curl -fsSL --max-time 30 --retry 3 --retry-delay 5` and guard against an empty `DOKPLOY_WEBHOOK_URL` secret — a silent `curl -X POST ""` would otherwise mask a missing-secret misconfiguration as a green deploy.
+
 ## Output Format
 
 When preparing a project, provide:
