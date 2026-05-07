@@ -16,13 +16,13 @@ Personal Claude Code plugin marketplace by [Sergei Margelov](https://github.com/
 # 3. Restart Claude Code so plugin manifests load
 ```
 
-After install, the bundled skills auto-activate based on their YAML `description` triggers. No additional configuration is required — except the optional `obsidian_vault_path` user-config for `sm-product` (path to your Obsidian vault, used by the `idea-lab` skill).
+After install, the bundled skills auto-activate based on their YAML `description` triggers. No additional configuration is required — except the optional `obsidian_vault_path` user-config for `sm-product` (path to your Obsidian vault, used by `idea-lab` and `llm-council` to save artifacts).
 
 ## Plugins in this marketplace
 
 | Plugin | Skills | Purpose |
 |---|---|---|
-| [`sm-product`](./plugins/sm-product) | `idea-lab`, `product-manager` | Product thinking — from raw idea to validated PRD. Saves artifacts to Obsidian. |
+| [`sm-product`](./plugins/sm-product) | `idea-lab`, `llm-council`, `product-manager` | Product thinking — from raw idea to pressure-tested decision to validated PRD. Saves artifacts to Obsidian. |
 | [`sm-devtools`](./plugins/sm-devtools) | `dokploy-deploy`, `ralphex-setup`, `raycast-extensions` | Personal developer tools — Dokploy deploy scaffolding, ralphex config, Raycast extension authoring. |
 | [`sm-frontend`](./plugins/sm-frontend) | `organize-vue-script` | Frontend toolkit for Vue/Nuxt + Vite — code organization and refactoring helpers (no React, no Tailwind). |
 
@@ -76,7 +76,7 @@ sm-claude-plugins/
 ├── plugins/
 │   ├── sm-product/
 │   │   ├── .claude-plugin/plugin.json
-│   │   ├── skills/{idea-lab,product-manager}/
+│   │   ├── skills/{idea-lab,llm-council,product-manager}/
 │   │   ├── README.md
 │   │   └── CHANGELOG.md
 │   ├── sm-devtools/

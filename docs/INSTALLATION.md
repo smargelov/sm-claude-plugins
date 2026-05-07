@@ -51,17 +51,17 @@ After installation, restart Claude Code so the new MCP servers (if any) and skil
 /plugin list
 ```
 
-You should see both plugins listed with their version (`0.1.0` for the initial release) and `enabled` status. Skills auto-invoke based on their YAML frontmatter `description` triggers — no slash commands are required.
+You should see the installed plugins listed with their current version and `enabled` status. Skills auto-invoke based on their YAML frontmatter `description` triggers — no slash commands are required.
 
 ## Configuration
 
 ### `sm-product`
 
-The `idea-lab` skill writes to your Obsidian vault. The vault path is provided through the plugin's `userConfig` at install time:
+Two skills in this plugin write to your Obsidian vault — `idea-lab` and `llm-council`. Both share a single vault path provided through the plugin's `userConfig` at install time:
 
 | Key | Type | Default | Description |
 |---|---|---|---|
-| `obsidian_vault_path` | `directory` | `~/Documents/personal` | Absolute path to your Obsidian vault. The skill creates and updates project notes inside `{vault}/Projects/`. |
+| `obsidian_vault_path` | `directory` | `~/Documents/personal` | Absolute path to your Obsidian vault. `idea-lab` creates and updates project notes inside `{vault}/Projects/`. `llm-council` saves session transcripts (one per decision pressure-tested) to `{vault}/council/`. |
 
 If you skip the prompt, the default path is used. To change it later, run `/plugin disable sm-product@sm-claude-plugins` followed by `/plugin enable sm-product@sm-claude-plugins`.
 

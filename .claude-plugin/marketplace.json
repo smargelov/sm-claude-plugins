@@ -11,8 +11,8 @@
     {
       "name": "sm-product",
       "source": "./plugins/sm-product",
-      "description": "Product thinking toolkit: idea brainstorming with Obsidian integration and structured PRD authoring",
-      "version": "0.1.0",
+      "description": "Product thinking toolkit: idea brainstorming, decision pressure-testing via an LLM Council, and structured PRD authoring with Obsidian integration",
+      "version": "0.2.0",
       "author": {
         "name": "Sergei Margelov"
       },
@@ -20,7 +20,7 @@
       "repository": "https://github.com/smargelov/sm-claude-plugins",
       "license": "MIT",
       "category": "productivity",
-      "keywords": ["product-management", "prd", "brainstorming", "obsidian", "jtbd", "impact-mapping", "user-stories"]
+      "keywords": ["product-management", "prd", "brainstorming", "obsidian", "jtbd", "impact-mapping", "user-stories", "llm-council", "decision-making", "peer-review"]
     },
     {
       "name": "sm-devtools",
